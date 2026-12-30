@@ -1,0 +1,6 @@
+{
+  "name": "DIGITAL SKILL — Mentorat Génie Logiciel 2027",
+  "description": "12 semaines d'accompagnement intensif pour maîtriser votre projet de soutenance Génie Logiciel 2027 : méthode 20/60/20, IA encadrée, cloud gratuit et préparation au jury.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
