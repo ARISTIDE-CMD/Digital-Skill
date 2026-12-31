@@ -1,21 +1,20 @@
+'use client';
+
 import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
-import type { PageId } from '../data/content';
 
 interface NavbarProps {
-  currentPage: PageId;
-  onNavigate: (page: PageId, sectionId?: string) => void;
-  onOpenModal: (formation?: string) => void;
+  onOpenModal: (options?: { mode?: 'cohorte' | 'formation'; formation?: string }) => void;
 }
 
-export function Navbar({ currentPage, onNavigate, onOpenModal }: NavbarProps) {
+export function Navbar({ onOpenModal }: NavbarProps) {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleLinkClick = (page: PageId, sectionId?: string) => {
-    setMobileMenuOpen(false);
-    onNavigate(page, sectionId);
-  };
+  const closeMenu = () => setMobileMenuOpen(false);
 
   return (
     <header className="sticky top-0 z-40 px-4 md:px-8 pt-4">
@@ -23,10 +22,10 @@ export function Navbar({ currentPage, onNavigate, onOpenModal }: NavbarProps) {
         aria-label="Navigation principale"
         className="max-w-7xl mx-auto ds-glass rounded-full px-3 sm:px-4 md:px-6 py-2.5 md:py-3 flex items-center justify-between gap-3 sm:gap-6"
       >
-        <button
-          type="button"
-          onClick={() => handleLinkClick('accueil', 'accueil')}
-          className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-full cursor-pointer"
+        <Link
+          href="/"
+          onClick={closeMenu}
+          className="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-full"
         >
           <BrandMark />
           <span className="flex flex-col min-w-0">
@@ -37,66 +36,66 @@ export function Navbar({ currentPage, onNavigate, onOpenModal }: NavbarProps) {
               Mentorat Génie Logiciel
             </span>
           </span>
-        </button>
+        </Link>
 
         <div className="hidden md:flex items-center gap-7">
-          <button
-            type="button"
-            onClick={() => handleLinkClick('accueil', 'methode')}
-            className="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm"
+          <Link
+            href="/#methode"
+            className="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm"
           >
             Méthode
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('accueil', 'programme')}
-            className="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm"
+          </Link>
+          <Link
+            href="/#programme"
+            className="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm"
           >
             Programme 12 sem.
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('formations')}
-            className={`font-label text-label-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm ${
-              currentPage === 'formations'
+          </Link>
+          <Link
+            href="/formations"
+            className={`font-label text-label-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm ${
+              pathname === '/formations'
                 ? 'text-light-primary underline underline-offset-8 decoration-2 decoration-turquoise-menthe'
                 : 'text-light-on-surface-variant hover:text-light-secondary'
             }`}
           >
             Formations
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('accueil', 'cohortes')}
-            className="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm"
+          </Link>
+          <Link
+            href="/#cohortes"
+            className="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm"
           >
             Cohortes
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('contact')}
-            className={`font-label text-label-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm ${
-              currentPage === 'contact'
+          </Link>
+          <Link
+            href="/contact"
+            className={`font-label text-label-lg transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm ${
+              pathname === '/contact'
                 ? 'text-light-primary underline underline-offset-8 decoration-2 decoration-turquoise-menthe'
                 : 'text-light-on-surface-variant hover:text-light-secondary'
             }`}
           >
             Contact
-          </button>
+          </Link>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() =>
-              currentPage === 'contact'
-                ? handleLinkClick('contact', 'formulaire-contact')
-                : onOpenModal()
-            }
-            className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-light-accent text-light-on-accent font-label text-label-lg hover:bg-cyan-eclat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95 transition-all duration-150 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <span>Candidater</span>
-          </button>
+          {pathname === '/contact' ? (
+            <Link
+              href="/contact#formulaire-contact"
+              className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-light-accent text-light-on-accent font-label text-label-lg hover:bg-cyan-eclat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95 transition-all duration-150 shadow-sm whitespace-nowrap shrink-0"
+            >
+              <span>Candidater</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onOpenModal({ mode: 'cohorte' })}
+              className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-light-accent text-light-on-accent font-label text-label-lg hover:bg-cyan-eclat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95 transition-all duration-150 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Candidater</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -112,56 +111,56 @@ export function Navbar({ currentPage, onNavigate, onOpenModal }: NavbarProps) {
 
       {mobileMenuOpen && (
         <div className="md:hidden max-w-7xl mx-auto mt-2 ds-glass rounded-lg p-3 flex flex-col gap-1">
-          <button
-            type="button"
-            onClick={() => handleLinkClick('accueil', 'methode')}
-            className="w-full text-left px-4 py-3 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-primary-container transition-colors cursor-pointer"
+          <Link
+            href="/#methode"
+            onClick={closeMenu}
+            className="w-full text-left px-4 py-3 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-primary-container transition-colors"
           >
             Méthode 20/60/20
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('accueil', 'programme')}
-            className="w-full text-left px-4 py-3 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-primary-container transition-colors cursor-pointer"
+          </Link>
+          <Link
+            href="/#programme"
+            onClick={closeMenu}
+            className="w-full text-left px-4 py-3 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-primary-container transition-colors"
           >
             Programme 12 semaines
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('formations')}
-            className={`w-full text-left px-4 py-3 rounded-md font-label text-label-lg transition-colors cursor-pointer ${
-              currentPage === 'formations'
+          </Link>
+          <Link
+            href="/formations"
+            onClick={closeMenu}
+            className={`w-full text-left px-4 py-3 rounded-md font-label text-label-lg transition-colors ${
+              pathname === '/formations'
                 ? 'bg-light-primary text-light-on-primary'
                 : 'text-light-on-surface hover:bg-light-primary-container'
             }`}
           >
             Formations
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('accueil', 'outils')}
-            className="w-full text-left px-4 py-3 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-primary-container transition-colors cursor-pointer"
+          </Link>
+          <Link
+            href="/#outils"
+            onClick={closeMenu}
+            className="w-full text-left px-4 py-3 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-primary-container transition-colors"
           >
             Boîte à outils
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('accueil', 'cohortes')}
-            className="w-full text-left px-4 py-3 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-primary-container transition-colors cursor-pointer"
+          </Link>
+          <Link
+            href="/#cohortes"
+            onClick={closeMenu}
+            className="w-full text-left px-4 py-3 rounded-md font-label text-label-lg text-light-on-surface hover:bg-light-primary-container transition-colors"
           >
             Cohortes 2027
-          </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('contact')}
-            className={`w-full text-left px-4 py-3 rounded-md font-label text-label-lg transition-colors cursor-pointer ${
-              currentPage === 'contact'
+          </Link>
+          <Link
+            href="/contact"
+            onClick={closeMenu}
+            className={`w-full text-left px-4 py-3 rounded-md font-label text-label-lg transition-colors ${
+              pathname === '/contact'
                 ? 'bg-light-primary text-light-on-primary'
                 : 'text-light-on-surface hover:bg-light-primary-container'
             }`}
           >
             Contact
-          </button>
+          </Link>
         </div>
       )}
     </header>

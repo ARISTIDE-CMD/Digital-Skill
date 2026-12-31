@@ -1,12 +1,12 @@
+'use client';
+
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { FORMATION_FILTERS, FORMATIONS, type FormationCategory } from '../data/content';
+import { FORMATION_FILTERS, FORMATIONS, type FormationCategory } from '@/data/content';
+import { useSiteModal } from './SiteShell';
 
-interface FormationsPageProps {
-  onOpenModal: (formation?: string) => void;
-}
-
-export function FormationsPage({ onOpenModal }: FormationsPageProps) {
+export function FormationsPage() {
+  const { openModal } = useSiteModal();
   const [selectedCategory, setSelectedCategory] = useState<FormationCategory>('all');
 
   const visibleFormations =
@@ -106,7 +106,9 @@ export function FormationsPage({ onOpenModal }: FormationsPageProps) {
                   </div>
                   <button
                     type="button"
-                    onClick={() => onOpenModal(formation.modalValue)}
+                    onClick={() =>
+                      openModal({ mode: 'formation', formation: formation.modalValue })
+                    }
                     className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-cyan-eclat transition-colors cursor-pointer"
                   >
                     <span>{formation.ctaLabel}</span>
@@ -149,7 +151,9 @@ export function FormationsPage({ onOpenModal }: FormationsPageProps) {
                 </div>
                 <button
                   type="button"
-                  onClick={() => onOpenModal(formation.modalValue)}
+                  onClick={() =>
+                    openModal({ mode: 'formation', formation: formation.modalValue })
+                  }
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-surface-variant text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer"
                 >
                   <span>{formation.ctaLabel}</span>
@@ -179,7 +183,12 @@ export function FormationsPage({ onOpenModal }: FormationsPageProps) {
           <div className="lg:col-span-4 flex lg:justify-end">
             <button
               type="button"
-              onClick={() => onOpenModal('Programme complet Digital Skill 2027')}
+              onClick={() =>
+                openModal({
+                  mode: 'formation',
+                  formation: 'Programme complet Digital Skill 2027',
+                })
+              }
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-cyan-eclat transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>Demander le programme</span>

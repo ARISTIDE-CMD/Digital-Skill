@@ -45,12 +45,12 @@
   --color-dark-on-surface-variant: #a9cec6;
   --color-dark-outline-variant: #133631;
 
-  --font-display: "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-headline: "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-title: "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-body: "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-label: "Montserrat", system-ui, -apple-system, sans-serif;
-  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-montserrat), "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-headline: var(--font-montserrat), "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-title: var(--font-montserrat), "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-montserrat), "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-label: var(--font-montserrat), "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-spline-sans-mono), "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
 
   --radius-sm: 8px;
   --radius-md: 16px;

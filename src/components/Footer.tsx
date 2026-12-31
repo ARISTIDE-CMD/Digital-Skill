@@ -1,69 +1,58 @@
-import type { PageId } from '../data/content';
+import Link from 'next/link';
 
-interface FooterProps {
-  onNavigate: (page: PageId, sectionId?: string) => void;
-}
-
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer() {
   return (
     <footer className="bg-dark-surface text-dark-on-surface py-12 px-4 md:px-8 border-t border-dark-outline-variant">
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         <div className="flex flex-col gap-2">
-          <button
-            type="button"
-            onClick={() => onNavigate('accueil', 'accueil')}
-            className="font-title text-title-lg text-dark-on-surface text-left hover:text-dark-primary transition-colors cursor-pointer w-fit"
+          <Link
+            href="/"
+            className="font-title text-title-lg text-dark-on-surface text-left hover:text-dark-primary transition-colors w-fit"
           >
             DIGITAL SKILL
-          </button>
+          </Link>
           <span className="font-body text-body-sm text-dark-on-surface-variant">
             Apprendre • Comprendre • Construire — Mentorat Génie Logiciel 2027
           </span>
         </div>
 
         <nav aria-label="Navigation de pied de page" className="flex flex-wrap items-center gap-6">
-          <button
-            type="button"
-            onClick={() => onNavigate('accueil', 'methode')}
-            className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors cursor-pointer whitespace-nowrap"
+          <Link
+            href="/#methode"
+            className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors whitespace-nowrap"
           >
             Méthode 20/60/20
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('accueil', 'programme')}
-            className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors cursor-pointer whitespace-nowrap"
+          </Link>
+          <Link
+            href="/#programme"
+            className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors whitespace-nowrap"
           >
             Programme
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('formations')}
-            className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors cursor-pointer whitespace-nowrap"
+          </Link>
+          <Link
+            href="/formations"
+            className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors whitespace-nowrap"
           >
             Formations
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('accueil', 'outils')}
-            className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors cursor-pointer whitespace-nowrap"
+          </Link>
+          <Link
+            href="/#outils"
+            className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors whitespace-nowrap"
           >
             Boîte à outils
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('accueil', 'cohortes')}
-            className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors cursor-pointer whitespace-nowrap"
+          </Link>
+          <Link
+            href="/#cohortes"
+            className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors whitespace-nowrap"
           >
             Cohortes 2027
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('contact')}
-            className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors cursor-pointer whitespace-nowrap"
+          </Link>
+          <Link
+            href="/contact"
+            className="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors whitespace-nowrap"
           >
             Contact
-          </button>
+          </Link>
         </nav>
       </div>
     </footer>

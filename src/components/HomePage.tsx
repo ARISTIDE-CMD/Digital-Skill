@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, type KeyboardEvent } from 'react';
 import {
   ArrowRight,
@@ -16,14 +18,11 @@ import {
   TOOLBOX_ITEMS,
   type ProgramPhase,
   type ToolboxItem,
-} from '../data/content';
+} from '@/data/content';
+import { useSiteModal } from './SiteShell';
 
-interface HomePageProps {
-  onOpenModal: (formation?: string) => void;
-}
-
-const HERO_IMAGE = '/src/assets/images/hero_emerald_glass_1798673512785.jpg';
-const ATELIER_IMAGE = '/src/assets/images/mentorat_atelier_1798673514105.jpg';
+const HERO_IMAGE = '/images/hero_emerald_glass.jpg';
+const ATELIER_IMAGE = '/images/mentorat_atelier.jpg';
 
 function ToolboxIcon({ id }: { id: ToolboxItem['id'] }) {
   switch (id) {
@@ -38,7 +37,8 @@ function ToolboxIcon({ id }: { id: ToolboxItem['id'] }) {
   }
 }
 
-export function HomePage({ onOpenModal }: HomePageProps) {
+export function HomePage() {
+  const { openModal } = useSiteModal();
   const [activePhaseId, setActivePhaseId] = useState<ProgramPhase['id']>('m1');
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [atelierImgFailed, setAtelierImgFailed] = useState(false);
@@ -89,7 +89,7 @@ export function HomePage({ onOpenModal }: HomePageProps) {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 type="button"
-                onClick={() => onOpenModal('Mentorat Soutenance 2027 (12 sem.)')}
+                onClick={() => openModal({ mode: 'cohorte' })}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-accent text-light-on-accent font-label text-label-lg hover:bg-cyan-eclat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95 transition-all duration-150 shadow-sm cursor-pointer whitespace-nowrap"
               >
                 <span>Rejoindre la cohorte</span>
@@ -473,7 +473,7 @@ export function HomePage({ onOpenModal }: HomePageProps) {
               <div className="pt-2">
                 <button
                   type="button"
-                  onClick={() => onOpenModal('Mentorat Soutenance 2027 (12 sem.)')}
+                  onClick={() => openModal({ mode: 'cohorte' })}
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg hover:bg-cyan-eclat focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary active:scale-95 transition-all duration-150 cursor-pointer whitespace-nowrap"
                 >
                   <span>Réserver ma place en cohorte</span>

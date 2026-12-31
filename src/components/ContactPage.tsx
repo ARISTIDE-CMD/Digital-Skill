@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, type FormEvent } from 'react';
 import {
   ArrowUpRight,
@@ -8,7 +10,7 @@ import {
   MessageCircle,
   Send,
 } from 'lucide-react';
-import { FAQ_ITEMS } from '../data/content';
+import { FAQ_ITEMS } from '@/data/content';
 
 interface ContactSubmission {
   id: string;
